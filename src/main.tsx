@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router/dom'
 import { DishPage } from './DishPage.tsx'
 import './index.css'
 import { MenuPage } from './MenuPage.tsx'
+import { NotFoundPage } from './NotFoundPage.tsx'
 import { SiteLayout } from './SiteLayout.tsx'
 
 const router = createBrowserRouter([
@@ -13,6 +14,15 @@ const router = createBrowserRouter([
     children: [
       { path: '/', Component: MenuPage },
       { path: '/dishes/:slug', Component: DishPage },
+      {
+        path: '*',
+        element: (
+          <NotFoundPage
+            title="Page not found"
+            message="There's nothing at this address."
+          />
+        ),
+      },
     ],
   },
 ])

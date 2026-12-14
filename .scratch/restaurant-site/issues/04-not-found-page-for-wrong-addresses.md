@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] `/dishes/pizza` (or any unknown slug) shows "Dish not found" with a link to the Menu
-- [ ] An address outside the Menu and Dish pages, such as `/foo`, shows a not-found message with a link to the Menu
-- [ ] The link returns to the Menu
-- [ ] Valid Dish pages and the Menu are unaffected
-- [ ] `npm run build` passes
+- [x] `/dishes/pizza` (or any unknown slug) shows "Dish not found" with a link to the Menu
+- [x] An address outside the Menu and Dish pages, such as `/foo`, shows a not-found message with a link to the Menu
+- [x] The link returns to the Menu
+- [x] Valid Dish pages and the Menu are unaffected
+- [x] `npm run build` passes

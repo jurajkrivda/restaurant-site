@@ -1,13 +1,20 @@
 import { Link, useParams } from 'react-router'
 import { findDish, formatPrice } from './menu.ts'
+import { NotFoundPage } from './NotFoundPage.tsx'
 import { OrderButton } from './OrderButton.tsx'
 
 export function DishPage() {
   const { slug = '' } = useParams()
   const dish = findDish(slug)
 
-  // An unknown slug gets its "Dish not found" view in ticket 04.
-  if (!dish) return null
+  if (!dish) {
+    return (
+      <NotFoundPage
+        title="Dish not found"
+        message="There's no Dish at this address on our Menu."
+      />
+    )
+  }
 
   return (
     <main className="dish-page">

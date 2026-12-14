@@ -115,15 +115,20 @@ body {
   white-space: nowrap;
 }
 
-.dish-page__back {
+.dish-page__back,
+.not-found__link {
   display: inline-block;
-  margin-bottom: 24px;
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
 }
 
-.dish-page__back:hover {
+.dish-page__back {
+  margin-bottom: 24px;
+}
+
+.dish-page__back:hover,
+.not-found__link:hover {
   text-decoration: underline;
 }
 
@@ -185,4 +190,21 @@ body {
 
 .order-confirmation:focus {
   outline: none;
+}
+
+.not-found {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.not-found__title {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.not-found__message {
+  margin: 12px 0 24px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
 }
