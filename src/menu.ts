@@ -17,7 +17,8 @@ export type Restaurant = {
 export type Dish = {
   slug: string
   name: Translated
-  description: string
+  /** One or two sentences. */
+  description: Translated
   /** Whole euro cents, e.g. 1290 for €12.90. */
   priceInCents: number
   photoUrl: string
@@ -36,8 +37,10 @@ export const menu: readonly Dish[] = [
   {
     slug: 'goulash',
     name: { en: 'Goulash', es: 'Gulash' },
-    description:
-      'Beef slow-simmered with sweet paprika, onions and caraway until it falls apart. Served with fresh bread for the sauce.',
+    description: {
+      en: 'Beef slow-simmered with sweet paprika, onions and caraway until it falls apart. Served with fresh bread for the sauce.',
+      es: 'Ternera guisada a fuego lento con pimentón dulce, cebolla y alcaravea hasta que se deshace. Se sirve con pan recién hecho para mojar en la salsa.',
+    },
     priceInCents: 1290,
     photoUrl:
       'https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg',
@@ -45,8 +48,10 @@ export const menu: readonly Dish[] = [
   {
     slug: 'pierogi',
     name: { en: 'Pierogi', es: 'Pierogi' },
-    description:
-      "Soft dumplings filled with potato and farmer's cheese, topped with golden fried onions and a spoon of sour cream.",
+    description: {
+      en: "Soft dumplings filled with potato and farmer's cheese, topped with golden fried onions and a spoon of sour cream.",
+      es: 'Empanadillas tiernas rellenas de patata y requesón, con cebolla frita dorada por encima y una cucharada de nata agria.',
+    },
     priceInCents: 1050,
     photoUrl:
       'https://www.themealdb.com/images/media/meals/45xxr21593348847.jpg',
@@ -54,8 +59,10 @@ export const menu: readonly Dish[] = [
   {
     slug: 'cabbage-rolls',
     name: { en: 'Cabbage Rolls', es: 'Rollitos de col' },
-    description:
-      'Tender cabbage leaves wrapped around seasoned pork and rice, baked in a rich tomato sauce.',
+    description: {
+      en: 'Tender cabbage leaves wrapped around seasoned pork and rice, baked in a rich tomato sauce.',
+      es: 'Hojas tiernas de col rellenas de cerdo sazonado y arroz, horneadas en una sabrosa salsa de tomate.',
+    },
     priceInCents: 1190,
     photoUrl:
       'https://www.themealdb.com/images/media/meals/q8sp3j1593349686.jpg',
@@ -63,8 +70,10 @@ export const menu: readonly Dish[] = [
   {
     slug: 'borscht',
     name: { en: 'Borscht', es: 'Borsch' },
-    description:
-      'A bright beetroot soup with root vegetables and dill, finished with a swirl of sour cream.',
+    description: {
+      en: 'A bright beetroot soup with root vegetables and dill, finished with a swirl of sour cream.',
+      es: 'Una sopa de remolacha de color intenso con hortalizas de raíz y eneldo, terminada con un toque de nata agria.',
+    },
     priceInCents: 590,
     photoUrl:
       'https://www.themealdb.com/images/media/meals/zadvgb1699012544.jpg',
@@ -72,8 +81,10 @@ export const menu: readonly Dish[] = [
   {
     slug: 'hunters-stew',
     name: { en: "Hunter's Stew", es: 'Estofado del cazador' },
-    description:
-      'Sauerkraut and fresh cabbage cooked low and slow with smoked sausage and mixed meats. Hearty and even better the next day.',
+    description: {
+      en: 'Sauerkraut and fresh cabbage cooked low and slow with smoked sausage and mixed meats. Hearty and even better the next day.',
+      es: 'Chucrut y col fresca cocinados a fuego lento con salchicha ahumada y carnes variadas. Un plato contundente que está aún más rico al día siguiente.',
+    },
     priceInCents: 1250,
     photoUrl:
       'https://www.themealdb.com/images/media/meals/md8w601593348504.jpg',
@@ -81,8 +92,10 @@ export const menu: readonly Dish[] = [
   {
     slug: 'paczki',
     name: { en: 'Pączki', es: 'Pączki' },
-    description:
-      'Fluffy fried doughnuts filled with rose-hip jam and dusted with icing sugar.',
+    description: {
+      en: 'Fluffy fried doughnuts filled with rose-hip jam and dusted with icing sugar.',
+      es: 'Berlinas esponjosas rellenas de mermelada de escaramujo y espolvoreadas con azúcar glas.',
+    },
     priceInCents: 450,
     photoUrl:
       'https://www.themealdb.com/images/media/meals/x6jqog1764359857.jpg',
@@ -92,6 +105,14 @@ export const menu: readonly Dish[] = [
 /** The Dish with this slug, or `undefined` when no Dish on the Menu matches. */
 export function findDish(slug: string): Dish | undefined {
   return menu.find((dish) => dish.slug === slug)
+}
+
+/**
+ * The English address of a Dish's page, e.g. `/dishes/goulash`. Pass it through
+ * `pathIn` for the address in the page's language.
+ */
+export function dishPath(dish: Dish): string {
+  return `/dishes/${dish.slug}`
 }
 
 const euroFormatters: Readonly<Record<Language, Intl.NumberFormat>> = {

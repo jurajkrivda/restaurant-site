@@ -36,7 +36,10 @@ const router = createBrowserRouter([
       {
         path: '/es',
         element: <LanguageLayout language="es" />,
-        children: [{ index: true, Component: MenuPage }],
+        children: [
+          { index: true, Component: MenuPage },
+          { path: 'dishes/:slug', Component: DishPage },
+        ],
       },
     ],
   },
