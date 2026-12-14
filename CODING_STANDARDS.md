@@ -4,14 +4,20 @@ Rules the Standards reviewer applies to every change. Type errors and lint rules
 
 ## Domain language
 
-- Name components, functions, types, CSS classes and page text with the `GLOSSARY.md` terms: Restaurant, Menu, Dish, Order. Each entry's _Avoid_ line lists the words to replace. Write all of it in English.
+- Name components, functions, types and CSS classes with the `GLOSSARY.md` terms: Restaurant, Menu, Dish, Order. Write them in English.
+- Page text comes in English and Spanish. English page text uses the terms themselves, and Spanish page text uses each term's _Spanish_ word. Each entry's _Avoid_ and _Avoid in Spanish_ lines list the words to replace.
 - TheMealDB is a service name: it and its image URLs stay as they are.
+
+## Languages
+
+- The address decides the language (`docs/adr/0002-spanish-lives-under-es.md`): English at `/…`, Spanish at `/es/…`. Every link on a page keeps that page's language. Only the switch link changes it.
+- Every piece of page text exists in both languages. Components take it from the shared English and Spanish texts, never from a string written inline.
 
 ## Restaurant and Dish data
 
-- `src/menu.ts` is the single source of Restaurant and Dish data. Components read names, descriptions, prices and photos from it. The static `<title>` in `index.html` is the one accepted copy of the Restaurant name.
-- Look a Dish up by slug with `findDish`.
-- Show every price with `formatPrice(dish.priceInCents)`. Prices stay in whole euro cents until that call.
+- `src/menu.ts` is the single source of Restaurant and Dish data, in both languages. Components read names, descriptions, prices and photos from it. The static `<title>` in `index.html` is the one accepted copy of the Restaurant name.
+- Look a Dish up by slug with `findDish`. A Dish has one slug, shared by both languages.
+- Show every price with `formatPrice`, which writes it the way the page's language does: `€12.90` in English, `12,90 €` in Spanish. Prices stay in whole euro cents until that call.
 
 ## Orders
 
@@ -24,4 +30,4 @@ Rules the Standards reviewer applies to every change. Type errors and lint rules
 
 ## Dependencies
 
-- Runtime dependencies are `react`, `react-dom` and `react-router`. A new runtime dependency needs a decision in the spec or an ADR first.
+- Runtime dependencies are `react`, `react-dom` and `react-router`. A new runtime dependency needs a decision in the spec or an ADR first. Translations are written by hand, with no translation library (`docs/adr/0002-spanish-lives-under-es.md`).
