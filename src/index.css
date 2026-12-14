@@ -1,0 +1,94 @@
+:root {
+  --accent: #b5452b;
+  --text: #2b2420;
+  --text-muted: #6b625c;
+  --surface: #ffffff;
+  --background: #faf6f1;
+  --photo-placeholder: #ece4da;
+
+  color: var(--text);
+  background: var(--background);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+}
+
+.restaurant-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.restaurant-header__name {
+  margin: 0;
+  color: var(--accent);
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.restaurant-header__tagline {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dish-card {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.dish-card__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--photo-placeholder);
+  color: var(--text-muted);
+}
+
+.dish-card__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.dish-card__name {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.dish-card__price {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
