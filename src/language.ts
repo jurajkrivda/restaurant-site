@@ -24,3 +24,12 @@ export function otherLanguage(language: Language): Language {
 export function pathIn(language: Language, path: string): string {
   return language === 'es' ? `/es${path}` : path
 }
+
+/**
+ * The English address of a page, from its address in the given language, the
+ * reverse of `pathIn`: `englishPath('es', '/es/dishes/goulash')` →
+ * `/dishes/goulash`.
+ */
+export function englishPath(language: Language, path: string): string {
+  return language === 'es' ? path.slice('/es'.length) || '/' : path
+}

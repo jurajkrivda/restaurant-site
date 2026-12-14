@@ -10,8 +10,8 @@ import { NotFoundPage } from './NotFoundPage.tsx'
 import { SiteLayout } from './SiteLayout.tsx'
 
 // The address alone decides the language (docs/adr/0002-spanish-lives-under-es.md):
-// Spanish pages live under /es, and English owns / and every address that no
-// Spanish route serves.
+// every address under /es is Spanish, wrong ones included, and English owns
+// every other address, /en/… and /fr/… included.
 const router = createBrowserRouter([
   {
     Component: SiteLayout,
@@ -22,15 +22,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, Component: MenuPage },
           { path: 'dishes/:slug', Component: DishPage },
-          {
-            path: '*',
-            element: (
-              <NotFoundPage
-                title="Page not found"
-                message="There's nothing at this address."
-              />
-            ),
-          },
+          { path: '*', element: <NotFoundPage missing="page" /> },
         ],
       },
       {
@@ -39,6 +31,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, Component: MenuPage },
           { path: 'dishes/:slug', Component: DishPage },
+          { path: '*', element: <NotFoundPage missing="page" /> },
         ],
       },
     ],

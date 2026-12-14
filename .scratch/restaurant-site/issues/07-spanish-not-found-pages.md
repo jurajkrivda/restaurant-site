@@ -6,12 +6,12 @@
 
 **Status:** ready-for-agent
 
-- [ ] `/es/dishes/pizza` (or any other unknown slug under `/es/`) shows "Plato no encontrado", a Spanish message and a link to `/es/`
-- [ ] `/es/foo` (or any other wrong address under `/es/`) shows "Página no encontrada", a Spanish message and a link to `/es/`
-- [ ] Both links return to the Spanish Menu
-- [ ] Spanish not-found pages declare their language as `es`
-- [ ] On a not-found page, the switch link leads to the same wrong address in the other language: `/foo` and `/es/foo` link to each other, and so do `/dishes/pizza` and `/es/dishes/pizza`
-- [ ] `/en/foo` and `/fr/foo` show the English not-found page, linking to `/`
-- [ ] All not-found text comes from the shared English and Spanish texts, never from a string written inline
-- [ ] The Menu and Dish pages in both languages are unaffected
-- [ ] `npm run build` passes
+- [x] `/es/dishes/pizza` (or any other unknown slug under `/es/`) shows "Plato no encontrado", a Spanish message and a link to `/es/`
+- [x] `/es/foo` (or any other wrong address under `/es/`) shows "Página no encontrada", a Spanish message and a link to `/es/`
+- [x] Both links return to the Spanish Menu
+- [x] Spanish not-found pages declare their language as `es`
+- [x] On a not-found page, the switch link leads to the same wrong address in the other language: `/foo` and `/es/foo` link to each other, and so do `/dishes/pizza` and `/es/dishes/pizza`
+- [x] `/en/foo` and `/fr/foo` show the English not-found page, linking to `/`
+- [x] All not-found text comes from the shared English and Spanish texts, never from a string written inline
+- [x] The Menu and Dish pages in both languages are unaffected
+- [x] `npm run build` passes
