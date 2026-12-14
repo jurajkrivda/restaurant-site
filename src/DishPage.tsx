@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { findDish, formatPrice } from './menu.ts'
+import { OrderButton } from './OrderButton.tsx'
 
 export function DishPage() {
   const { slug = '' } = useParams()
@@ -19,6 +20,9 @@ export function DishPage() {
           <h1 className="dish-page__name">{dish.name}</h1>
           <p className="dish-page__price">{formatPrice(dish.priceInCents)}</p>
           <p className="dish-page__description">{dish.description}</p>
+          {/* Moving between Dishes keeps this page mounted, so the key gives
+              each Dish a fresh Order button instead of a carried-over confirmation. */}
+          <OrderButton key={dish.slug} dish={dish} />
         </div>
       </article>
     </main>

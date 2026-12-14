@@ -1,5 +1,6 @@
 :root {
   --accent: #b5452b;
+  --on-accent: #ffffff;
   --text: #2b2420;
   --text-muted: #6b625c;
   --surface: #ffffff;
@@ -72,12 +73,14 @@ body {
     transform 150ms ease;
 }
 
-.dish-card:hover {
+.dish-card:hover,
+.order-button:hover {
   box-shadow: 0 6px 16px var(--shadow-raised);
   transform: translateY(-2px);
 }
 
-.dish-card:focus-visible {
+.dish-card:focus-visible,
+.order-button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -151,4 +154,35 @@ body {
 .dish-page__description {
   margin: 20px 0 0;
   font-size: 1.1rem;
+}
+
+.order-button,
+.order-confirmation {
+  margin: 28px 0 0;
+}
+
+.order-button {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  box-shadow: 0 1px 3px var(--shadow);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.order-confirmation {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.order-confirmation:focus {
+  outline: none;
 }
