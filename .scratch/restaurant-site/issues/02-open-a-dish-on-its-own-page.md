@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Clicking anywhere on a Dish's card on the Menu opens that Dish's page
-- [ ] Each Dish's page is at `/dishes/<slug>` and loads directly when the address is opened in a new tab
-- [ ] The Dish page shows a larger photo, the name, the price (same format as the Menu) and the description
-- [ ] "Back to Menu" returns to the Menu, and so does the browser's back button
-- [ ] `npm run build` passes
+- [x] Clicking anywhere on a Dish's card on the Menu opens that Dish's page
+- [x] Each Dish's page is at `/dishes/<slug>` and loads directly when the address is opened in a new tab
+- [x] The Dish page shows a larger photo, the name, the price (same format as the Menu) and the description
+- [x] "Back to Menu" returns to the Menu, and so does the browser's back button
+- [x] `npm run build` passes
