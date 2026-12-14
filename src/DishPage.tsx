@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router'
+import { useLanguage } from './language.ts'
 import { findDish, formatPrice } from './menu.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 import { OrderButton } from './OrderButton.tsx'
 
 export function DishPage() {
   const { slug = '' } = useParams()
+  const language = useLanguage()
   const dish = findDish(slug)
 
   if (!dish) {
@@ -22,10 +24,16 @@ export function DishPage() {
         <span aria-hidden="true">←</span> Back to Menu
       </Link>
       <article className="dish-page__dish">
-        <img className="dish-page__photo" src={dish.photoUrl} alt={dish.name} />
+        <img
+          className="dish-page__photo"
+          src={dish.photoUrl}
+          alt={dish.name[language]}
+        />
         <div className="dish-page__details">
-          <h1 className="dish-page__name">{dish.name}</h1>
-          <p className="dish-page__price">{formatPrice(dish.priceInCents)}</p>
+          <h1 className="dish-page__name">{dish.name[language]}</h1>
+          <p className="dish-page__price">
+            {formatPrice(dish.priceInCents, language)}
+          </p>
           <p className="dish-page__description">{dish.description}</p>
           {/* Moving between Dishes keeps this page mounted, so the key gives
               each Dish a fresh Order button instead of a carried-over confirmation. */}

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from './language.ts'
 import type { Dish } from './menu.ts'
 
 // Orders are mocked (docs/adr/0001-orders-are-mocked.md): clicking Order only
 // swaps the button for a confirmation. Nothing is stored or sent.
 export function OrderButton({ dish }: { dish: Dish }) {
+  const language = useLanguage()
   const [isOrdered, setIsOrdered] = useState(false)
   const confirmationRef = useRef<HTMLParagraphElement>(null)
 
@@ -21,7 +23,7 @@ export function OrderButton({ dish }: { dish: Dish }) {
         tabIndex={-1}
         ref={confirmationRef}
       >
-        Your {dish.name} is on its way!
+        Your {dish.name[language]} is on its way!
       </p>
     )
   }

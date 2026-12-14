@@ -27,9 +27,17 @@ body {
 }
 
 #root {
+  position: relative;
   max-width: 1080px;
   margin: 0 auto;
   padding: 48px 32px 64px;
+}
+
+/* Sits in the top padding of the page, so it doesn't push the content down. */
+.language-switch {
+  position: absolute;
+  top: 12px;
+  right: 32px;
 }
 
 .restaurant-header {
@@ -115,6 +123,7 @@ body {
   white-space: nowrap;
 }
 
+.language-switch,
 .dish-page__back,
 .not-found__link {
   display: inline-block;
@@ -127,6 +136,7 @@ body {
   margin-bottom: 24px;
 }
 
+.language-switch:hover,
 .dish-page__back:hover,
 .not-found__link:hover {
   text-decoration: underline;
